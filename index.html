@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For Wiem ♥ From Chamseddine</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            --accent: #ff6a90;
+            --accent2: #ffb5cc;
+            --text: #fff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Poppins","Segoe UI",sans-serif;
+            background: linear-gradient(120deg, #060412, #1b1e3f, #060412);
+            background-size: 250% 250%;
+            animation: bgmove 18s ease-in-out infinite;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        @keyframes bgmove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* falling hearts */
+        .heart {
+            position: fixed;
+            top: -5vh;
+            width: 13px;
+            height: 13px;
+            background: rgba(255,106,144,0.8);
+            transform: rotate(45deg);
+            animation: fall 9s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 13px;
+            height: 13px;
+            background: rgba(255,106,144,0.8);
+            border-radius: 50%;
+        }
+        .heart::before { top: -7px; left: 0; }
+        .heart::after { top: 0; left: -7px; }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+            100% { transform: translateY(130vh) rotate(45deg); opacity: 0; }
+        }
+
+        header.hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+            padding: 4.5rem 1.2rem 3rem;
+        }
+        header.hero::before {
+            content: "";
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(255,106,144,0.33), rgba(0,0,0,0));
+            filter: blur(32px);
+            top: 12%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+        }
+        .ring {
+            width: 170px;
+            height: 170px;
+            border: 1.4px solid rgba(255,182,205,0.7);
+            border-top-color: rgba(255,106,144,1);
+            border-radius: 50%;
+            position: absolute;
+            top: 11%;
+            right: 8%;
+            animation: spin 9s linear infinite;
+            opacity: .4;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .tag {
+            background: rgba(255,255,255,0.07);
+            padding: .4rem 1.2rem;
+            border-radius: 999px;
+            font-size: .8rem;
+            letter-spacing: .08em;
+        }
+        h1 {
+            font-size: clamp(2.8rem, 6vw, 3.5rem);
+            margin: 0;
+            line-height: 1.1;
+        }
+        h1 span.name {
+            background: linear-gradient(120deg, #ff6a90 0%, #ffb5cc 75%);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .sub {
+            font-size: 1rem;
+            max-width: 480px;
+            margin: 0 auto;
+            opacity: .85;
+        }
+        .btn {
+            background: linear-gradient(140deg, #ff6a90, #ffb5cc);
+            border: none;
+            padding: .75rem 1.4rem;
+            border-radius: 999px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: .7rem;
+            color: #000;
+            box-shadow: 0 12px 35px rgba(255,106,144,0.28);
+            transition: transform .3s;
+        }
+        .btn:hover { transform: translateY(-3px); }
+
+        .divider {
+            width: 180px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,182,205,0.7), rgba(255,255,255,0));
+            margin: 3rem auto 1.5rem;
+            position: relative;
+        }
+        .divider::after {
+            content: "♥";
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(6,4,18,1);
+            padding: .1rem .7rem;
+            border-radius: 999px;
+            color: #ffb6c3;
+            box-shadow: 0 6px 22px rgba(255,106,144,0.3);
+        }
+
+        .gallery {
+            width: min(1100px, 95%);
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .slides {
+            position: relative;
+            border-radius: 1.3rem;
+            overflow: hidden;
+            box-shadow: 0 10px 45px rgba(0,0,0,.4);
+            height: 400px;
+            background: rgba(0,0,0,.25);
+        }
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: scale(1.13);
+            transition: opacity 0.7s ease, transform 0.9s ease;
+        }
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .floating-label {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background: rgba(5,4,11,0.5);
+            backdrop-filter: blur(10px);
+            padding: .5rem 1.3rem .6rem;
+            border-radius: .9rem;
+            font-size: .85rem;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 1rem;
+            padding: 1.1rem 1rem 1.1rem 1.1rem;
+            backdrop-filter: blur(6px);
+            text-align: center;
+            transform: translateY(15px);
+            opacity: 0;
+            transition: transform .5s ease, opacity .5s ease;
+        }
+        .card.show {
+            opacity: 1;
+            transform: none;
+        }
+        .card-title {
+            font-weight: 600;
+            margin-bottom: .2rem;
+        }
+        .small {
+            font-size: .75rem;
+            opacity: .6;
+        }
+        /* photo ribbon */
+        .ribbon {
+            margin-top: 2rem;
+            overflow: hidden;
+            border-radius: .8rem;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .ribbon-track {
+            display: flex;
+            gap: .6rem;
+            animation: slideRibbon 22s linear infinite;
+            width: calc(200px * 12);
+        }
+        .ribbon img {
+            width: 200px;
+            height: 125px;
+            object-fit: cover;
+            border-radius: .6rem;
+            filter: saturate(1.04);
+            transition: transform .3s;
+        }
+        .ribbon img:hover { transform: scale(1.04); }
+        @keyframes slideRibbon {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.8rem 1rem 4rem;
+            opacity: .7;
+            font-size: .75rem;
+        }
+        .pulse {
+            animation: pulse 2.3s ease-in-out infinite;
+            display: inline-block;
+        }
+        @keyframes pulse {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        @media (max-width:700px) {
+            .slides { height: 320px; }
+            .ribbon img { width: 160px; height: 102px; }
+        }
+		   .love-meter-section {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .love-meter {
+        background: #f0f0f0;
+        border-radius: 25px;
+        height: 40px;
+        position: relative;
+        overflow: hidden;
+        margin: 20px 0;
+    }
+
+    .love-meter-fill {
+        background: linear-gradient(90deg, #ff6b6b, #ee5a6f, #c44569);
+        height: 100%;
+        width: 0%;
+        border-radius: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 15px;
+        color: white;
+        font-weight: bold;
+        font-family: 'Georgia', serif;
+        animation: fillMeter 3s ease-out forwards;
+        animation-delay: 0.5s;
+    }
+
+    @keyframes fillMeter {
+        to {
+            width: 100%;
+        }
+    }
+	
+	header.hero .tag {
+    background: rgba(255,255,255,0.07);
+    padding: .70rem 1.8rem;
+    border-radius: 999px;
+    font-size: 2rem;          /* was .8rem */
+    letter-spacing: .15em;     /* a bit wider */
+    font-weight: 800;          /* make it bolder */
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="ring"></div>
+
+    <header class="hero" id="top">
+        <div class="tag">Chamseddine ♥ Wiem</div>
+        <h1>Hi <span class="name">Wiem</span><br>this page is for you</h1>
+        <p class="sub">Only us. I love you.</p>
+        <button class="btn" onclick="scrollToGallery()">See our moments</button>
+    </header>
+
+
+
+
+
+
+
+
+
+
+    <div class="divider"></div>
+
+    <section class="gallery" id="gallery">
+        <div class="slides" id="slides">
+            <div class="slide active">
+                <img src="1.png" alt="Chamseddine and Wiem">
+                <div class="floating-label">Your smile is my place</div>
+            </div>
+            <div class="slide">
+                <img src="2.png" alt="Chamseddine and Wiem">
+                <div class="floating-label">Sea and you</div>
+            </div>
+            <div class="slide">
+                <img src="3.png" alt="Chamseddine and Wiem">
+                <div class="floating-label">I want more days like this</div>
+            </div>
+            <div class="slide">
+                <img src="4.png" alt="Chamseddine and Wiem">
+                <div class="floating-label">Two smiles. One story.</div>
+            </div>
+            <div class="slide">
+                <img src="5.png" alt="Chamseddine and Wiem">
+                <div class="floating-label">Night with you</div>
+            </div>
+            <div class="slide">
+                <img src="6.png" alt="Chamseddine and Wiem">
+                <div class="floating-label">I choose you</div>
+            </div>
+            <div class="slide">
+                <img src="7.png" alt="Chamseddine and Wiem">
+                <div class="floating-label">Best view is you</div>
+            </div>
+            <div class="slide">
+                <img src="8.png" alt="Chamseddine and Wiem">
+                <div class="floating-label">I remember this day</div>
+            </div>
+            <div class="slide">
+                <img src="9.png" alt="Chamseddine and Wiem">
+                <div class="floating-label">Always you</div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="card reveal">
+                <div class="card-title">For: Wiem</div>
+                <p class="small">you are my favorite person</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-title">From: Chamseddine</div>
+                <p class="small">the one who keeps loving you</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-title">Message</div>
+                <p class="small">I love you</p>
+            </div>
+        </div>
+
+        <!-- moving ribbon -->
+        <div class="ribbon">
+            <div class="ribbon-track">
+                <img src="1.png" alt="">
+                <img src="2.png" alt="">
+                <img src="3.png" alt="">
+                <img src="4.png" alt="">
+                <img src="5.png" alt="">
+                <img src="6.png" alt="">
+                <img src="7.png" alt="">
+                <img src="8.png" alt="">
+                <img src="9.png" alt="">
+                <!-- repeat to make loop smooth -->
+                <img src="1.png" alt="">
+                <img src="2.png" alt="">
+                <img src="3.png" alt="">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made with <span class="pulse">♥</span> by Chamseddine for Wiem</p>
+    </footer>
+
+    <script>
+        // floating hearts
+        for (let i = 0; i < 28; i++) {
+            const h = document.createElement("div");
+            h.className = "heart";
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.animationDelay = Math.random() * 6 + "s";
+            h.style.opacity = 0.4 + Math.random() * 0.5;
+            document.body.appendChild(h);
+        }
+
+        // slideshow
+        const slides = document.querySelectorAll(".slide");
+        let index = 0;
+        setInterval(() => {
+            slides[index].classList.remove("active");
+            index = (index + 1) % slides.length;
+            slides[index].classList.add("active");
+        }, 3400);
+
+        function scrollToGallery() {
+            document.getElementById("gallery").scrollIntoView({behavior: "smooth"});
+        }
+
+        // reveal cards on scroll
+        const cards = document.querySelectorAll(".card.reveal");
+        function onScrollReveal() {
+            cards.forEach(c => {
+                const rect = c.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 80) {
+                    c.classList.add("show");
+                }
+            });
+        }
+        window.addEventListener("scroll", onScrollReveal);
+        onScrollReveal();
+
+        // parallax on slides
+        const slidesBox = document.getElementById("slides");
+        slidesBox.addEventListener("mousemove", e => {
+            const x = (e.offsetX / slidesBox.offsetWidth - 0.5) * 10;
+            const y = (e.offsetY / slidesBox.offsetHeight - 0.5) * 10;
+            slidesBox.style.transform = `translateY(${y * -0.2}px)`;
+        });
+        slidesBox.addEventListener("mouseleave", () => {
+            slidesBox.style.transform = "translateY(0)";
+        });
+    </script>
+
+</body>
+</html>
